@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOTHER CELL - official site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  body {
+    background-color: #000000;
+    color: #cccccc;
+    font-family: 'Courier Prime', Courier, monospace;
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+  }
+
+  a { color: #00ff99; text-decoration: underline; }
+  a:visited { color: #cc66ff; }
+  a:hover { color: #ffffff; background: #00ff99; text-decoration: none; }
+
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px;
+    border-left: 1px dashed #333;
+    border-right: 1px dashed #333;
+    min-height: 100vh;
+  }
+
+  .site-header {
+    text-align: center;
+    padding: 24px 0 16px;
+    border-bottom: 2px solid #00ff99;
+    margin-bottom: 20px;
+  }
+
+  .site-title {
+    font-family: 'VT323', monospace;
+    font-size: 72px;
+    color: #00ff99;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+    text-shadow: 3px 3px #003322;
+  }
+
+  .site-subtitle {
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .marquee-wrap {
+    overflow: hidden;
+    background: #001a0d;
+    border-top: 1px solid #003322;
+    border-bottom: 1px solid #003322;
+    padding: 4px 0;
+    margin-bottom: 12px;
+  }
+
+  .marquee-inner {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+    font-size: 11px;
+    color: #00cc77;
+    letter-spacing: 0.15em;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100%); }
+  }
+
+  .site-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    border: 1px solid #333;
+    margin-bottom: 4px;
+  }
+
+  .site-nav a {
+    padding: 5px 14px;
+    font-size: 12px;
+    text-decoration: none;
+    color: #cccccc;
+    border-right: 1px solid #333;
+    letter-spacing: 0.1em;
+    text-transform: lowercase;
+  }
+
+  .site-nav a:last-child { border-right: none; }
+  .site-nav a:hover { background: #001a0d; color: #00ff99; }
+
+  .section-title {
+    font-family: 'VT323', monospace;
+    font-size: 28px;
+    color: #00ff99;
+    border-bottom: 1px dashed #333;
+    padding-bottom: 4px;
+    margin: 28px 0 14px;
+    letter-spacing: 0.05em;
+  }
+
+  .blink { animation: blink 1.1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .releases-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .releases-table tr { border-bottom: 1px dashed #222; }
+  .releases-table tr:hover { background: #001a0d; }
+
+  .releases-table td {
+    padding: 9px 8px;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .rel-type {
+    font-size: 10px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    width: 60px;
+  }
+
+  .rel-title { color: #ffffff; font-weight: 700; }
+
+  .rel-note {
+    font-size: 11px;
+    color: #555;
+    font-style: italic;
+    display: block;
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  .rel-links {
+    font-size: 11px;
+    white-space: nowrap;
+    text-align: right;
+    width: 130px;
+  }
+
+  .rel-links a { margin-left: 8px; }
+
+  .shows-list { margin: 0; padding: 0; list-style: none; }
+
+  .show-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #222;
+    font-size: 13px;
+  }
+
+  .show-date { color: #00cc77; font-size: 12px; line-height: 1.5; }
+  .show-venue { color: #fff; }
+  .show-where { color: #666; font-size: 12px; }
+  .shows-empty { color: #444; font-style: italic; font-size: 12px; padding: 10px 0; }
+
+  .press-list { margin: 0; padding: 0; list-style: none; }
+
+  .press-item {
+    padding: 10px 0;
+    border-bottom: 1px dashed #222;
+    font-size: 13px;
+  }
+
+  .press-source { color: #00ff99; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; }
+  .press-year { color: #444; font-size: 11px; margin-left: 8px; }
+
+  .press-blurb {
+    color: #888;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 3px;
+    line-height: 1.6;
+  }
+
+  .about-text { font-size: 13px; line-height: 1.9; color: #999; }
+  .about-text p { margin-bottom: 10px; }
+  .highlight { color: #cccccc; }
+
+  .stats-row {
+    display: flex;
+    gap: 0;
+    border: 1px dashed #333;
+    margin: 14px 0;
+    font-size: 11px;
+  }
+
+  .stat-item {
+    flex: 1;
+    padding: 8px 10px;
+    border-right: 1px dashed #333;
+    text-align: center;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-val {
+    display: block;
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    color: #00ff99;
+    line-height: 1.1;
+  }
+
+  .stat-label { color: #444; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .ext-links { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; list-style: none; margin: 8px 0; }
+  .ext-links li::before { content: '[ '; color: #333; }
+  .ext-links li::after { content: ' ]'; color: #333; }
+  .ext-links a { font-size: 12px; letter-spacing: 0.05em; }
+
+  .signup-box {
+    border: 1px dashed #333;
+    padding: 16px;
+    margin: 8px 0;
+    background: #050505;
+  }
+
+  .signup-box p { font-size: 12px; color: #666; margin-bottom: 10px; line-height: 1.7; }
+
+  .signup-row { display: flex; gap: 0; }
+
+  .signup-row input {
+    flex: 1;
+    background: #0a0a0a;
+    border: 1px solid #333;
+    border-right: none;
+    padding: 7px 10px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    color: #ccc;
+    outline: none;
+  }
+
+  .signup-row input::placeholder { color: #333; }
+  .signup-row input:focus { border-color: #00ff99; }
+
+  .signup-row button {
+    background: #001a0d;
+    border: 1px solid #00ff99;
+    color: #00ff99;
+    padding: 7px 14px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .signup-row button:hover { background: #00ff99; color: #000; }
+
+  .ornament { text-align: center; color: #333; font-size: 11px; letter-spacing: 0.3em; margin: 6px 0; }
+
+  .site-footer {
+    margin-top: 32px;
+    padding: 16px 0 24px;
+    border-top: 2px solid #00ff99;
+    text-align: center;
+    font-size: 11px;
+    color: #333;
+    line-height: 2;
+  }
+
+  .footer-contact { font-size: 12px; color: #555; margin-bottom: 8px; }
+  .visitor-count { font-family: 'VT323', monospace; font-size: 16px; color: #00ff99; letter-spacing: 0.1em; }
+
+  @media (max-width: 500px) {
+    .site-title { font-size: 52px; }
+    .rel-links { display: none; }
+    .stats-row { flex-wrap: wrap; }
+    .stat-item { min-width: 50%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="site-header">
+    <div class="site-title">MOTHER CELL</div>
+    <div class="site-subtitle">brooklyn, new york &nbsp;·&nbsp; est. 2019</div>
+    <div class="marquee-wrap">
+      <span class="marquee-inner">★ NEW MUSIC 2026 ★ BOOKING OPEN ★ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b8c0c0d5d7ccd0ddcadbddd4d4c0c0f8dfd5d9d1d496dbd7d5">[email&#160;protected]</a> ★ NYC ★ NEW MUSIC 2026 ★ BOOKING OPEN ★ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="146c6c797b607c7166777178786c6c547379757d783a777b79">[email&#160;protected]</a> ★ NYC ★</span>
+    </div>
+    <nav class="site-nav">
+      <a href="#about">about</a>
+      <a href="#shows">shows</a>
+      <a href="#links">links</a>
+      <a href="#list">mailing list</a>
+      <a href="#music">music</a>
+      <a href="#press">press</a>
+    </nav>
+  </div>
+
+  <div class="section-title" id="about">// about <span class="blink">_</span></div>
+
+  <div class="about-text">
+    <p><span class="highlight">Mother Cell</span> is a band from Brooklyn, NYC. Formed October 2019.</p>
+  </div>
+
+  <div class="ornament">- - - - - - - - - - - - - - - - - - - - - - -</div>
+
+  <div class="section-title" id="shows">// shows <span class="blink">_</span></div>
+
+  <ul class="shows-list">
+    <li><p class="shows-empty">no upcoming dates yet. check back soon.</p></li>
+  </ul>
+
+  <p style="font-size:12px; color:#444; margin-top:10px;">
+    booking: <a href="mailto:xxmothercellxx@gmail.com">xxmothercellxx@gmail.com</a>
+  </p>
+
+  <div class="ornament">- - - - - - - - - - - - - - - - - - - - - - -</div>
+
+  <div class="section-title" id="links">// find us <span class="blink">_</span></div>
+
+  <ul class="ext-links">
+    <li><a href="https://www.instagram.com/xxmothercellxx/" target="_blank">instagram</a></li>
+    <li><a href="https://mothercell.bandcamp.com" target="_blank">bandcamp</a></li>
+    <li><a href="https://open.spotify.com/artist/3risBr1IVWlfdA4TIFMPBc" target="_blank">spotify</a></li>
+    <li><a href="https://music.apple.com/us/artist/mother-cell/1558954938" target="_blank">apple music</a></li>
+    <li><a href="mailto:xxmothercellxx@gmail.com">email</a></li>
+  </ul>
+
+  <div class="ornament">- - - - - - - - - - - - - - - - - - - - - - -</div>
+
+  <div class="section-title" id="list">// mailing list <span class="blink">_</span></div>
+
+  <div class="signup-box">
+    <p>get notified about new music and shows. no spam.</p>
+    <div class="signup-row">
+      <input type="email" placeholder="your@email.com" id="emailInput">
+      <button onclick="handleSignup()">subscribe</button>
+    </div>
+    <div id="signup-confirm" style="display:none; font-size:11px; color:#00ff99; margin-top:8px; letter-spacing:0.1em;">// subscribed. talk soon.</div>
+  </div>
+
+  <div class="ornament">- - - - - - - - - - - - - - - - - - - - - - -</div>
+
+  <div class="section-title" id="music">// discography <span class="blink">_</span></div>
+
+  <table class="releases-table">
+    <tr>
+      <td class="rel-type">single</td>
+      <td class="rel-title">Good Person<span class="rel-note">2025</span></td>
+      <td class="rel-links"><a href="https://open.spotify.com/artist/3risBr1IVWlfdA4TIFMPBc" target="_blank">spotify</a><a href="https://mothercell.bandcamp.com" target="_blank">bandcamp</a></td>
+    </tr>
+    <tr>
+      <td class="rel-type">single</td>
+      <td class="rel-title">Ancient Weather (MC Remix)<span class="rel-note">2025</span></td>
+      <td class="rel-links"><a href="https://open.spotify.com/artist/3risBr1IVWlfdA4TIFMPBc" target="_blank">spotify</a><a href="https://mothercell.bandcamp.com" target="_blank">bandcamp</a></td>
+    </tr>
+    <tr>
+      <td class="rel-type">album</td>
+      <td class="rel-title">The Cycle<span class="rel-note">2023 · 13 tracks · mixed by Thomas Karas</span></td>
+      <td class="rel-links"><a href="https://open.spotify.com/album/0LLHvBCOct4EZfIhPhGLH7" target="_blank">spotify</a><a href="https://mothercell.bandcamp.com/album/the-cycle" target="_blank">bandcamp</a></td>
+    </tr>
+    <tr>
+      <td class="rel-type">album</td>
+      <td class="rel-title">Powerhouse<span class="rel-note">2021 · cassette (2 pressings)</span></td>
+      <td class="rel-links"><a href="https://open.spotify.com/artist/3risBr1IVWlfdA4TIFMPBc" target="_blank">spotify</a><a href="https://mothercell.bandcamp.com" target="_blank">bandcamp</a></td>
+    </tr>
+    <tr>
+      <td class="rel-type">ep</td>
+      <td class="rel-title">Residual Self<span class="rel-note">2020</span></td>
+      <td class="rel-links"><a href="https://open.spotify.com/artist/3risBr1IVWlfdA4TIFMPBc" target="_blank">spotify</a><a href="https://mothercell.bandcamp.com" target="_blank">bandcamp</a></td>
+    </tr>
+  </table>
+
+  <div class="ornament">- - - - - - - - - - - - - - - - - - - - - - -</div>
+
+  <div class="section-title" id="press">// press <span class="blink">_</span></div>
+
+  <ul class="press-list">
+    <li class="press-item">
+      <span class="press-source">Dazed Digital</span><span class="press-year">2023</span>
+      <div class="press-blurb">Club Cringe London takeover — named alongside Frost Children and GFOTY.</div>
+    </li>
+    <li class="press-item">
+      <span class="press-source">CVLT Nation</span><span class="press-year">2021</span>
+      <div class="press-blurb">"Powerhouse is easily one of my favorite Electro Punk/Dance records of 2021."</div>
+    </li>
+    <li class="press-item">
+      <span class="press-source">Disposable Underground</span><span class="press-year">2021</span>
+      <div class="press-blurb">"Fuses the infectiousness of hyperpop with the aggression of industrial techno and rhythmic noise."</div>
+    </li>
+  </ul>
+
+  <div class="site-footer">
+    <div class="footer-contact">booking + press: <a href="/cdn-cgi/l/email-protection#c2babaafadb6aaa7b0a1a7aeaebaba82a5afa3abaeeca1adaf"><span class="__cf_email__" data-cfemail="7d050510120915180f1e18111105053d1a101c1411531e1210">[email&#160;protected]</span></a></div>
+    <div>© 2026 mother cell · brooklyn, ny</div>
+    <div style="margin-top:8px;">
+      <span class="visitor-count">visitors: <span id="counter">004182</span></span>
+    </div>
+    <div style="margin-top
